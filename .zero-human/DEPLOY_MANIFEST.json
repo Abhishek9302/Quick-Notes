@@ -1,0 +1,74 @@
+{
+  "appType": "fullstack",
+  "monorepoStructure": {
+    "frontend": "apps/frontend",
+    "backend": "apps/backend",
+    "database": "database"
+  },
+  "frontend": {
+    "dir": "apps/frontend",
+    "apiBaseEnvVar": "NEXT_PUBLIC_API_URL",
+    "requiredFiles": [
+      "apps/frontend/railway.toml",
+      "apps/frontend/next.config.js",
+      "apps/frontend/postcss.config.js",
+      "apps/frontend/tailwind.config.ts",
+      "apps/frontend/src/app/globals.css",
+      "apps/frontend/src/app/api/health/route.ts",
+      "apps/frontend/src/lib/api.ts",
+      "apps/frontend/src/app/layout.tsx",
+      "apps/frontend/src/app/page.tsx",
+      "apps/frontend/src/components/NoteCard.tsx",
+      "apps/frontend/src/components/NoteForm.tsx",
+      "apps/frontend/package.json"
+    ]
+  },
+  "backend": {
+    "dir": "apps/backend",
+    "portEnvVar": "PORT",
+    "databaseUrlEnvVar": "DATABASE_URL",
+    "requiredFiles": [
+      "apps/backend/railway.toml",
+      "apps/backend/src/index.ts",
+      "apps/backend/src/db.ts",
+      "apps/backend/src/routes/health.ts",
+      "apps/backend/src/routes/notes.ts",
+      "apps/backend/package.json",
+      "apps/backend/tsconfig.json"
+    ],
+    "requiredRoutes": [
+      "GET /health",
+      "GET /api/notes",
+      "POST /api/notes",
+      "DELETE /api/notes/:id"
+    ],
+    "routeMounts": [
+      {
+        "mount": "/health",
+        "file": "apps/backend/src/routes/health.ts",
+        "handlers": [
+          "GET /"
+        ]
+      },
+      {
+        "mount": "/api/notes",
+        "file": "apps/backend/src/routes/notes.ts",
+        "handlers": [
+          "GET /",
+          "POST /",
+          "DELETE /:id"
+        ]
+      }
+    ]
+  },
+  "database": {
+    "schemaFile": "database/schema.sql",
+    "requiredTables": [
+      "notes"
+    ]
+  },
+  "storage": {
+    "type": "postgres",
+    "schemaFile": "database/schema.sql"
+  }
+}
